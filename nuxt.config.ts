@@ -60,6 +60,12 @@ export default defineNuxtConfig({
     '/how-it-works': { prerender: true }
   },
 
+  // @lucide/vue has no exports map, so Node resolves its CommonJS build, which
+  // require()s ESM-only vue: the Netlify runtime rejects that. Bundle it instead.
+  build: {
+    transpile: ['@lucide/vue']
+  },
+
   vite: {
     plugins: [tailwindcss()]
   },
