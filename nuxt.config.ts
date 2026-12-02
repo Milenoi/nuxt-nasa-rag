@@ -60,6 +60,12 @@ export default defineNuxtConfig({
     '/how-it-works': { prerender: true }
   },
 
+  // Write about.html instead of about/index.html: Netlify answers a folder with a
+  // 301 to the trailing slash URL, while the sitemap and all links use no slash.
+  nitro: {
+    prerender: { autoSubfolderIndex: false }
+  },
+
   // @lucide/vue has no exports map, so Node resolves its CommonJS build, which
   // require()s ESM-only vue: the Netlify runtime rejects that. Bundle it instead.
   build: {
