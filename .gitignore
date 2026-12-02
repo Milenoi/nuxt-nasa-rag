@@ -18,13 +18,7 @@ logs
 .fleet
 .idea
 
-# Local debug artifacts (MCP browser logs, ad-hoc screenshots)
-.playwright-mcp
-rag-desktop-idle.png
-
 # Internal planning notes, not part of the public repo
-LEARNING-PLAN.md
-CONTINUE.md
 docs
 
 # Local env files
