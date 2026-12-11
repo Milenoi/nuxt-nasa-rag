@@ -9,17 +9,13 @@ Google Gemini · Upstash Vector · Netlify. Package manager **npm**, Node from `
 
 ## Commands
 
-```bash
-npm run dev        # dev server; restart after config, model or ingest changes
-npm test           # vitest
-npm run typecheck  # nuxi typecheck (vue-tsc), ~30s
-npm run lint       # eslint (lint:fix to autofix)
-npm run build      # production build
-npm run ingest     # build or refresh the vector store, resumable
-npm run eval       # offline retrieval check (Recall@K, MRR), needs Gemini quota
-```
+Scripts live in `package.json`. Not obvious from there:
 
-`npm run dev` runs `nuxt prepare` itself, no separate prepare step before it.
+- Restart `npm run dev` after config, model or ingest changes.
+- `npm run ingest` builds or refreshes the vector store and is resumable.
+- `npm run eval` is an offline retrieval check (Recall@K, MRR) and needs Gemini quota.
+- `npm run typecheck` takes about 30s.
+- `npm run dev` runs `nuxt prepare` itself, no separate prepare step before it.
 
 Husky: pre-commit runs lint-staged + `npm test`, pre-push runs `npm run typecheck`.
 Netlify builds with `test && typecheck && build`, so a type error blocks the deploy.
